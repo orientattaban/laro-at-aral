@@ -7,11 +7,11 @@ fil/instr.sort.kulay.mp3,Filipino,Butil,"Ngayon naman, kulay! Ilagay ang pula sa
 fil/instr.sort.gamit.mp3,Filipino,Butil,Alin ang gamit sa pagkain? Alin ang gamit sa paglilinis ng katawan?,,approved
 fil/instr.map.mp3,Filipino,Butil,Saan tayo pupunta? Pindutin ang isang lugar.,,approved
 fil/instr.place.mp3,Filipino,Butil,Pumili ng laro.,,approved
-fil/instr.count.mp3,Filipino,Butil,Bilangin natin! Pindutin ang bawat isa.,Stress: isa: i-SA.,new
-fil/instr.count.ask.mp3,Filipino,Butil,Ilan lahat?,,new
-fil/instr.puzzle.mp3,Filipino,Butil,Buuin natin ang larawan!,,new
-fil/instr.hide.mp3,Filipino,Butil,Magtatago ako. Hanapin mo ako!,,new
-fil/instr.sing.mp3,Filipino,Butil,Sabay tayong gumalaw! Gayahin mo ako.,,new
+fil/instr.count.mp3,Filipino,Butil,Bilangin natin! Pindutin ang bawat isa.,Stress: isa: i-SA.,generated
+fil/instr.count.ask.mp3,Filipino,Butil,Ilan lahat?,,generated
+fil/instr.puzzle.mp3,Filipino,Butil,Buuin natin ang larawan!,,generated
+fil/instr.hide.mp3,Filipino,Butil,Magtatago ako. Hanapin mo ako!,,generated
+fil/instr.sing.mp3,Filipino,Butil,Sabay tayong gumalaw! Gayahin mo ako.,,generated
 fil/item.pamilya.nanay.mp3,Filipino,Teacher Liza,Nanay,"Say the word once, clearly. Stress: Nanay: NA-nay.",approved
 fil/item.pamilya.nanay.find.mp3,Filipino,Butil,Nasaan si Nanay?,Stress: Nanay: NA-nay.,approved
 fil/item.pamilya.tatay.mp3,Filipino,Teacher Liza,Tatay,"Say the word once, clearly. Stress: Tatay: TA-tay.",approved
@@ -86,25 +86,25 @@ fil/item.damit.kamiseta-dilaw.mp3,Filipino,Teacher Liza,dilaw na kamiseta,"Say t
 fil/item.damit.kamiseta-dilaw.find.mp3,Filipino,Butil,Nasaan ang dilaw na kamiseta?,Stress: kamiseta: ka-mi-SE-ta.,approved
 fil/item.damit.kamiseta-berde.mp3,Filipino,Teacher Liza,berdeng kamiseta,"Say the word once, clearly. Stress: kamiseta: ka-mi-SE-ta.",approved
 fil/item.damit.kamiseta-berde.find.mp3,Filipino,Butil,Nasaan ang berdeng kamiseta?,Stress: kamiseta: ka-mi-SE-ta.,approved
-fil/item.komunidad.aso.mp3,Filipino,Teacher Liza,aso,"Say the word once, clearly. Stress: aso: A-so.",new
-fil/item.komunidad.aso.find.mp3,Filipino,Butil,Nasaan ang aso?,Stress: aso: A-so.,new
-fil/item.komunidad.pusa.mp3,Filipino,Teacher Liza,pusa,"Say the word once, clearly. Stress: pusa: PU-sa.",new
-fil/item.komunidad.pusa.find.mp3,Filipino,Butil,Nasaan ang pusa?,Stress: pusa: PU-sa.,new
-fil/item.komunidad.manok.mp3,Filipino,Teacher Liza,manok,"Say the word once, clearly. Stress: manok: MA-nok.",new
-fil/item.komunidad.manok.find.mp3,Filipino,Butil,Nasaan ang manok?,Stress: manok: MA-nok.,new
-fil/item.komunidad.bibe.mp3,Filipino,Teacher Liza,bibe,"Say the word once, clearly. Stress: bibe: BI-be.",new
-fil/item.komunidad.bibe.find.mp3,Filipino,Butil,Nasaan ang bibe?,Stress: bibe: BI-be.,new
-fil/item.komunidad.baboy.mp3,Filipino,Teacher Liza,baboy,"Say the word once, clearly.",new
-fil/item.komunidad.baboy.find.mp3,Filipino,Butil,Nasaan ang baboy?,,new
-fil/item.komunidad.kambing.mp3,Filipino,Teacher Liza,kambing,"Say the word once, clearly. Stress: kambing: KAM-bing.",new
+fil/item.komunidad.aso.mp3,Filipino,Teacher Liza,aso,"Say the word once, clearly. Stress: aso: A-so.",generated
+fil/item.komunidad.aso.find.mp3,Filipino,Butil,Nasaan ang aso?,Stress: aso: A-so.,generated
+fil/item.komunidad.pusa.mp3,Filipino,Teacher Liza,pusa,"Say the word once, clearly. Stress: pusa: PU-sa.",generated
+fil/item.komunidad.pusa.find.mp3,Filipino,Butil,Nasaan ang pusa?,Stress: pusa: PU-sa.,generated
+fil/item.komunidad.manok.mp3,Filipino,Teacher Liza,manok,"Say the word once, clearly. Stress: manok: MA-nok.",generated
+fil/item.komunidad.manok.find.mp3,Filipino,Butil,Nasaan ang manok?,Stress: manok: MA-nok.,generated
+fil/item.komunidad.bibe.mp3,Filipino,Teacher Liza,bibe,"Say the word once, clearly. Stress: bibe: BI-be.",generated
+fil/item.komunidad.bibe.find.mp3,Filipino,Butil,Nasaan ang bibe?,Stress: bibe: BI-be.,generated
+fil/item.komunidad.baboy.mp3,Filipino,Teacher Liza,baboy,"Say the word once, clearly.",generated
+fil/item.komunidad.baboy.find.mp3,Filipino,Butil,Nasaan ang baboy?,,generated
+fil/item.komunidad.kambing.mp3,Filipino,Teacher Liza,kambing,"Say the word once, clearly. Stress: kambing: KAM-bing.",generated
 fil/item.komunidad.kambing.find.mp3,Filipino,Butil,Nasaan ang kambing?,Stress: kambing: KAM-bing.,new
-fil/item.komunidad.baka.mp3,Filipino,Teacher Liza,baka,"Say the word once, clearly. Stress: baka: BA-ka.",new
+fil/item.komunidad.baka.mp3,Filipino,Teacher Liza,baka,"Say the word once, clearly. Stress: baka: BA-ka.",generated
 fil/item.komunidad.baka.find.mp3,Filipino,Butil,Nasaan ang baka?,Stress: baka: BA-ka.,new
-fil/item.komunidad.kalabaw.mp3,Filipino,Teacher Liza,kalabaw,"Say the word once, clearly. Stress: kalabaw: ka-LA-baw.",new
+fil/item.komunidad.kalabaw.mp3,Filipino,Teacher Liza,kalabaw,"Say the word once, clearly. Stress: kalabaw: ka-LA-baw.",generated
 fil/item.komunidad.kalabaw.find.mp3,Filipino,Butil,Nasaan ang kalabaw?,Stress: kalabaw: ka-LA-baw.,new
-fil/item.komunidad.kabayo.mp3,Filipino,Teacher Liza,kabayo,"Say the word once, clearly. Stress: kabayo: ka-BA-yo.",new
+fil/item.komunidad.kabayo.mp3,Filipino,Teacher Liza,kabayo,"Say the word once, clearly. Stress: kabayo: ka-BA-yo.",generated
 fil/item.komunidad.kabayo.find.mp3,Filipino,Butil,Nasaan ang kabayo?,Stress: kabayo: ka-BA-yo.,new
-fil/item.mundo.mata.mp3,Filipino,Teacher Liza,mata,"Say the word once, clearly. Stress: mata: ma-TA.",new
+fil/item.mundo.mata.mp3,Filipino,Teacher Liza,mata,"Say the word once, clearly. Stress: mata: ma-TA.",generated
 fil/item.mundo.mata.find.mp3,Filipino,Butil,Nasaan ang mata?,Stress: mata: ma-TA.,new
 fil/item.mundo.tainga.mp3,Filipino,Teacher Liza,tainga,"Say the word once, clearly.",new
 fil/item.mundo.tainga.find.mp3,Filipino,Butil,Nasaan ang tainga?,,new
