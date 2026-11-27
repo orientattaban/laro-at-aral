@@ -29,6 +29,13 @@ describe('cutting a group recording into one clip per line', () => {
     expect(result.pieces.map((p) => +p.to.toFixed(2))).toEqual([5.45, 7.13, 9]);
   });
 
+  it('refuses when a long silence would stay inside one line (two lines stuck together)', () => {
+    // Like the "Sige, galaw ulit!" clip of 27 November: a 1.2 s silence was left inside it.
+    const silences = [s(2.0, 3.3), s(4.2, 5.4), s(6.4, 7.7)];
+    const result = chooseCuts(silences, 9.5, ['Tigil! Huwag gagalaw!', 'Sige, galaw ulit!']);
+    expect(result.error).toBeDefined();
+  });
+
   it('refuses when there are fewer gaps than lines', () => {
     expect(chooseCuts([s(1.2, 2.2)], 5, ['a.', 'b.', 'c.']).error).toMatch(/expected 3/);
   });

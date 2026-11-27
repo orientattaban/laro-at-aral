@@ -91,7 +91,7 @@ fil/item.komunidad.aso.find.mp3,Filipino,Butil,Nasaan ang aso?,Stress: aso: A-so
 fil/item.komunidad.pusa.mp3,Filipino,Teacher Liza,pusa,"Say the word once, clearly. Stress: pusa: PU-sa.",generated
 fil/item.komunidad.pusa.find.mp3,Filipino,Butil,Nasaan ang pusa?,Stress: pusa: PU-sa.,generated
 fil/item.komunidad.manok.mp3,Filipino,Teacher Liza,manok,"Say the word once, clearly. Stress: manok: MA-nok.",generated
-fil/item.komunidad.manok.find.mp3,Filipino,Butil,Nasaan ang manok?,Stress: manok: MA-nok.,generated
+fil/item.komunidad.manok.find.mp3,Filipino,Butil,Nasaan ang manok?,Stress: manok: MA-nok. Group cut looked wrong on 27 Nov; made again on its own.,generated
 fil/item.komunidad.bibe.mp3,Filipino,Teacher Liza,bibe,"Say the word once, clearly. Stress: bibe: BI-be.",generated
 fil/item.komunidad.bibe.find.mp3,Filipino,Butil,Nasaan ang bibe?,Stress: bibe: BI-be.,generated
 fil/item.komunidad.baboy.mp3,Filipino,Teacher Liza,baboy,"Say the word once, clearly.",generated
@@ -117,7 +117,7 @@ fil/item.mundo.kamay.find.mp3,Filipino,Butil,Nasaan ang kamay?,Stress: kamay: ka
 fil/item.mundo.paa.mp3,Filipino,Teacher Liza,paa,"Say the word once, clearly. Stress: paa: pa-A.",generated
 fil/item.mundo.paa.find.mp3,Filipino,Butil,Nasaan ang paa?,Stress: paa: pa-A.,generated
 fil/item.mundo.maaraw.mp3,Filipino,Teacher Liza,maaraw,"Say the word once, clearly.",generated
-fil/item.mundo.maaraw.find.mp3,Filipino,Butil,Alin ang maaraw?,,generated
+fil/item.mundo.maaraw.find.mp3,Filipino,Butil,Alin ang maaraw?,Group cut looked wrong on 27 Nov; made again on its own.,generated
 fil/item.mundo.maulap.mp3,Filipino,Teacher Liza,maulap,"Say the word once, clearly. Stress: maulap: ma-U-lap.",generated
 fil/item.mundo.maulap.find.mp3,Filipino,Butil,Alin ang maulap?,Stress: maulap: ma-U-lap.,generated
 fil/item.mundo.maulan.mp3,Filipino,Teacher Liza,maulan,"Say the word once, clearly. Stress: maulan: ma-U-lan.",generated
@@ -147,11 +147,11 @@ fil/num.5.mp3,Filipino,Teacher Liza,lima,"Say the word once, clearly. Stress: li
 fil/hide.found.mp3,Filipino,Butil,Nandito ako!,,generated
 fil/hide.not-here.mp3,Filipino,Butil,Wala ako riyan.,,generated
 fil/chant.palakpak.mp3,Filipino,Butil,"Palakpak, palakpak, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: palakpak: pa-lak-PAK; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO.",generated
-fil/chant.padyak.mp3,Filipino,Butil,"Padyak, padyak, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: padyak: pad-YAK; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO.",generated
-fil/chant.tapik.mp3,Filipino,Butil,"Tapik, tapik sa tuhod, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: tapik: ta-PIK; tuhod: TU-hod; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO.",generated
-fil/chant.ikot.mp3,Filipino,Butil,"Ikot, ikot, umikot, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: ikot: I-kot; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO.",generated
+fil/chant.padyak.mp3,Filipino,Butil,"Padyak, padyak, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: padyak: pad-YAK; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO. Group cut looked wrong on 27 Nov; made again on its own.",generated
+fil/chant.tapik.mp3,Filipino,Butil,"Tapik, tapik sa tuhod, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: tapik: ta-PIK; tuhod: TU-hod; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO. Group cut looked wrong on 27 Nov; made again on its own.",generated
+fil/chant.ikot.mp3,Filipino,Butil,"Ikot, ikot, umikot, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: ikot: I-kot; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO. Group cut looked wrong on 27 Nov; made again on its own.",generated
 fil/sing.freeze.mp3,Filipino,Butil,Tigil! Huwag gagalaw!,Stress: tigil: TI-gil.,generated
-fil/sing.resume.mp3,Filipino,Butil,"Sige, galaw ulit!",,generated
+fil/sing.resume.mp3,Filipino,Butil,"Sige, galaw ulit!",Group cut looked wrong on 27 Nov; made again on its own.,generated
 en/instr.tap-and-hear.mp3,English,Butil,Tap a picture and listen.,,approved
 en/instr.find-it.mp3,English,Butil,"Listen, then tap the right picture.",,approved
 en/instr.match-pairs.mp3,English,Butil,Find the two that are the same.,,approved

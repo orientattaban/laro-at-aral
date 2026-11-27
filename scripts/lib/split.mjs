@@ -92,6 +92,8 @@ export function chooseCuts(silences, total, texts) {
   // A pause left inside a piece must not be much longer than the gaps we cut at.
   const leftover = inner.filter((s) => !longest.includes(s)).reduce((a, s) => Math.max(a, len(s)), 0);
   if (leftover > shortestCut * 1.6) return { error: 'a pause inside a line is longer than the gaps between lines' };
+  // A silence of a second or more inside one short line almost always means two lines ended up together.
+  if (leftover >= 1.0) return { error: `a silence of ${leftover.toFixed(2)} s would stay inside one line` };
   const bounds = [0, ...longest.map((s) => (s.start + s.end) / 2), total];
   const pieces = texts.map((_, i) => ({ from: bounds[i], to: bounds[i + 1] }));
 
