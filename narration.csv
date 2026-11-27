@@ -93,7 +93,7 @@ fil/item.komunidad.pusa.find.mp3,Filipino,Butil,Nasaan ang pusa?,Stress: pusa: P
 fil/item.komunidad.manok.mp3,Filipino,Teacher Liza,manok,"Say the word once, clearly. Stress: manok: MA-nok.",approved
 fil/item.komunidad.manok.find.mp3,Filipino,Butil,Nasaan ang manok?,Stress: manok: MA-nok. Group cut looked wrong on 27 Nov; made again on its own.,approved
 fil/item.komunidad.bibe.mp3,Filipino,Teacher Liza,bibe,"Say the word once, clearly. Stress: bibe: BI-be.",approved
-fil/item.komunidad.bibe.find.mp3,Filipino,Butil,Nasaan ang bibe?,Stress: bibe: BI-be.,redo
+fil/item.komunidad.bibe.find.mp3,Filipino,Butil,Nasaan ang bibe?,Stress: bibe: BI-be. say: Nasaan ang bíbe?,generated
 fil/item.komunidad.baboy.mp3,Filipino,Teacher Liza,baboy,"Say the word once, clearly.",approved
 fil/item.komunidad.baboy.find.mp3,Filipino,Butil,Nasaan ang baboy?,,approved
 fil/item.komunidad.kambing.mp3,Filipino,Teacher Liza,kambing,"Say the word once, clearly. Stress: kambing: KAM-bing.",approved
@@ -105,12 +105,12 @@ fil/item.komunidad.kalabaw.find.mp3,Filipino,Butil,Nasaan ang kalabaw?,Stress: k
 fil/item.komunidad.kabayo.mp3,Filipino,Teacher Liza,kabayo,"Say the word once, clearly. Stress: kabayo: ka-BA-yo.",approved
 fil/item.komunidad.kabayo.find.mp3,Filipino,Butil,Nasaan ang kabayo?,Stress: kabayo: ka-BA-yo.,approved
 fil/item.mundo.mata.mp3,Filipino,Teacher Liza,mata,"Say the word once, clearly. Stress: mata: ma-TA.",approved
-fil/item.mundo.mata.find.mp3,Filipino,Butil,Nasaan ang mata?,Stress: mata: ma-TA.,redo
-fil/item.mundo.tainga.mp3,Filipino,Teacher Liza,tainga,stress: TE-nga,redo
+fil/item.mundo.mata.find.mp3,Filipino,Butil,Nasaan ang mata?,Stress: mata: ma-TA. say: Nasaan ang matá?,generated
+fil/item.mundo.tainga.mp3,Filipino,Teacher Liza,tainga,stress: TE-nga say: Ténga.,generated
 fil/item.mundo.tainga.find.mp3,Filipino,Butil,Nasaan ang tainga?,,approved
 fil/item.mundo.ilong.mp3,Filipino,Teacher Liza,ilong,"Say the word once, clearly.",approved
 fil/item.mundo.ilong.find.mp3,Filipino,Butil,Nasaan ang ilong?,,approved
-fil/item.mundo.bibig.mp3,Filipino,Teacher Liza,bibig,"Say the word once, clearly. Stress: bibig: BI-BIG.",redo
+fil/item.mundo.bibig.mp3,Filipino,Teacher Liza,bibig,"Say the word once, clearly. Stress: bibig: BI-BIG.",generated
 fil/item.mundo.bibig.find.mp3,Filipino,Butil,Nasaan ang bibig?,Stress: bibig: bi-BIG.,approved
 fil/item.mundo.kamay.mp3,Filipino,Teacher Liza,kamay,"Say the word once, clearly. Stress: kamay: ka-MAY.",approved
 fil/item.mundo.kamay.find.mp3,Filipino,Butil,Nasaan ang kamay?,Stress: kamay: ka-MAY.,approved
@@ -119,9 +119,9 @@ fil/item.mundo.paa.find.mp3,Filipino,Butil,Nasaan ang paa?,Stress: paa: pa-A.,ap
 fil/item.mundo.maaraw.mp3,Filipino,Teacher Liza,maaraw,"Say the word once, clearly.",approved
 fil/item.mundo.maaraw.find.mp3,Filipino,Butil,Alin ang maaraw?,Group cut looked wrong on 27 Nov; made again on its own.,approved
 fil/item.mundo.maulap.mp3,Filipino,Teacher Liza,maulap,"Say the word once, clearly. Stress: maulap: ma-U-lap.",approved
-fil/item.mundo.maulap.find.mp3,Filipino,Butil,Alin ang maulap?,Stress: maulap: ma-U-lap.,redo
+fil/item.mundo.maulap.find.mp3,Filipino,Butil,Alin ang maulap?,Stress: maulap: ma-U-lap. say: Alin ang maúlap?,generated
 fil/item.mundo.maulan.mp3,Filipino,Teacher Liza,maulan,"Say the word once, clearly. Stress: maulan: ma-U-lan.",approved
-fil/item.mundo.maulan.find.mp3,Filipino,Butil,Alin ang maulan?,Stress: maulan: ma-U-lan.,redo
+fil/item.mundo.maulan.find.mp3,Filipino,Butil,Alin ang maulan?,Stress: maulan: ma-U-lan. say: Alin ang maúlan?,generated
 fil/item.mundo.mabagyo.mp3,Filipino,Teacher Liza,mabagyo,"Say the word once, clearly. Stress: mabagyo: ma-BAG-yo.",approved
 fil/item.mundo.mabagyo.find.mp3,Filipino,Butil,Alin ang mabagyo?,Stress: mabagyo: ma-BAG-yo.,approved
 fil/sort.malaki.mp3,Filipino,Teacher Liza,malaki,"Say the word once, clearly. Stress: malaki: ma-la-KI.",approved
@@ -146,9 +146,9 @@ fil/num.4.mp3,Filipino,Teacher Liza,apat,"Say the word once, clearly. Stress: ap
 fil/num.5.mp3,Filipino,Teacher Liza,lima,"Say the word once, clearly. Stress: lima: li-MA.",approved
 fil/hide.found.mp3,Filipino,Butil,Nandito ako!,,approved
 fil/hide.not-here.mp3,Filipino,Butil,Wala ako riyan.,,approved
-fil/chant.palakpak.mp3,Filipino,Butil,"Palakpak, palakpak, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: palakpak: pa-lak-PAK; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO.",redo
-fil/chant.padyak.mp3,Filipino,Butil,"Padyak, padyak, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: padyak: pad-YAK; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO. Group cut looked wrong on 27 Nov; made again on its own.",redo
-fil/chant.tapik.mp3,Filipino,Butil,"Tapik, tapik sa tuhod, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: tapik: ta-PIK; tuhod: TU-hod; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO. Group cut looked wrong on 27 Nov; made again on its own.",redo
+fil/chant.palakpak.mp3,Filipino,Butil,"Palakpak, palakpak, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: palakpak: pa-lak-PAK; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO.",generated
+fil/chant.padyak.mp3,Filipino,Butil,"Padyak, padyak, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: padyak: pad-YAK; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO.",generated
+fil/chant.tapik.mp3,Filipino,Butil,"Tapik, tapik sa tuhod, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: tapik: ta-PIK; tuhod: TU-hod; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO.",redo
 fil/chant.ikot.mp3,Filipino,Butil,"Ikot, ikot, umikot, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: ikot: I-kot; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO. Group cut looked wrong on 27 Nov; made again on its own.",approved
 fil/sing.freeze.mp3,Filipino,Butil,Tigil! Huwag gagalaw!,Stress: tigil: TI-gil.,approved
 fil/sing.resume.mp3,Filipino,Butil,"Sige, galaw ulit!",Group cut looked wrong on 27 Nov; made again on its own.,approved
