@@ -78,11 +78,11 @@ The Gawin natin game is cited to LRP 1 p.16 (Component 7: Family-School-Communit
 | --- | --- | --- |
 | Which cards suit age 2 (Stage A) | All except the slippers card (big and small, LRP 2 p.23, age 3) and the counting card (count 1 to 10, LRP 2 p.24, age 3), which wait for Stage B | Agree? |
 | Which skill each card practises | Written in `content/gawin-natin/level1.json` under `competencies` | Agree? |
-| `instr.gawin-natin` | "Gawin natin ito nang magkasama! Tawagin si Nanay, si Tatay o ang kasama mo sa bahay." | Natural? Would you rather name someone else? |
-| The card texts are read aloud by Butil | They speak to the grown-up ("hayaang ituro ng bata...") | Would Teacher Liza's voice suit better? |
+| `instr.gawin-natin` | "Gawin natin ito nang magkasama! Tawagin si Nanay, si Tatay o ang kasama mo sa bahay." | Approved as written by the owner, 29 Nov 2026 |
+| The card texts are read aloud by Butil | They speak to the grown-up ("hayaang ituro ng bata...") | Owner chose to keep Butil's voice, 29 Nov 2026 |
 
 ## 8. Left for later, by design
 
 - Ilokano: every string is empty until an Ilokano speaker writes it. Nothing is machine-translated.
-- Narration for the Gawin natin lines: 26 rows (13 Filipino, 13 English) wait for your wording check in narration.csv. Note: 8 Filipino clips (`instr.gawin-natin` and 7 cards) were already made on 29 November by a narration run in another work session, before your check. They are marked "generated", not approved, and are not in the saved history yet. If you change their wording, `npm run narration:csv` marks them "new" again and they are remade.
+- Narration for the Gawin natin lines: the owner approved the wording of all 26 rows (13 Filipino, 13 English) on 29 November 2026, read by Butil. 8 Filipino clips were already made that day (status "generated": they need a listen on the review page). The other 18 (status "new") are made with `npm run narration` from 30 November, when the free daily limit resets.
 - The Android app: waits until you ask.
