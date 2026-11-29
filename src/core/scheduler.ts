@@ -18,12 +18,18 @@ export function eligibleActivities(activities: Activity[], settings: Settings, p
   );
 }
 
+/** Games meant once a day: after they are done today, other games go first. */
+const ONCE_A_DAY = ['gawin-natin'];
+
 export function pickTiles(
   eligible: Activity[],
   played: Record<string, ActivityProgress>,
   max: number = MAX_TILES,
   currentStage?: StageId,
+  today?: string,
 ): Activity[] {
+  const restingToday = (a: Activity) =>
+    today !== undefined && ONCE_A_DAY.includes(a.engine) && played[a.id]?.last === today;
   // Never played first, then least recently played. Among equals, games made for
   // the child's current stage come first (so a 3-year-old meets the Stage B games),
   // then content order.
@@ -35,16 +41,16 @@ export function pickTiles(
 
   const picked: Activity[] = [];
   const engines = new Set<string>();
-  // First pass: one of each game type.
+  // First pass: one of each game type (Gawin natin only if not done yet today).
   for (const activity of ordered) {
     if (picked.length >= max) break;
-    if (!engines.has(activity.engine)) {
+    if (!engines.has(activity.engine) && !restingToday(activity)) {
       picked.push(activity);
       engines.add(activity.engine);
     }
   }
-  // Second pass: fill the remaining places.
-  for (const activity of ordered) {
+  // Second pass: fill the remaining places; a game resting today comes last.
+  for (const activity of [...ordered.filter((a) => !restingToday(a)), ...ordered.filter(restingToday)]) {
     if (picked.length >= max) break;
     if (!picked.includes(activity)) picked.push(activity);
   }

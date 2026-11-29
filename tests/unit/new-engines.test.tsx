@@ -1,8 +1,10 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getActivity } from '../../src/content';
-import type { CountActivity, ItemActivity, SingActivity } from '../../src/content/types';
+import type { CountActivity, GawinActivity, ItemActivity, SingActivity } from '../../src/content/types';
+import { t } from '../../src/core/i18n';
 import type { TrialReport } from '../../src/core/progress';
+import { GawinNatin, cardsForPlay } from '../../src/engines/GawinNatin';
 import { Count, buildCountRounds, countChoiceCount, countRange } from '../../src/engines/Count';
 import { HIDE_TIMING, HideAndFind, buildHideRounds, hideSpotCount } from '../../src/engines/HideAndFind';
 import { Puzzle, puzzleShape, trayOrder } from '../../src/engines/Puzzle';
@@ -187,4 +189,46 @@ describe('Sing and move', () => {
     expect(h.reports.length).toBe(4);
     expect(h.reports.every((r) => r.scored === false)).toBe(true);
   }, 20_000);
+});
+
+describe('Gawin natin', () => {
+  const gawin = getActivity('l1.bahay.gawin') as GawinActivity;
+
+  it('a 2-year-old never gets a card meant for age 3; the card not done longest comes first', () => {
+    const a = cardsForPlay(gawin, 'A', []);
+    expect(a.length).toBeGreaterThan(1);
+    expect(a.every((card) => card.stage === 'A')).toBe(true);
+    const b = cardsForPlay(gawin, 'B', ['gn.ako.tsinelas']);
+    expect(b[0].id).toBe('gn.ako.tsinelas');
+    expect(b.length).toBe(gawin.cards.length);
+  });
+
+  it('Butil asks for a grown-up, the card is shown, and "we did it" finishes without a score', async () => {
+    const h = harness();
+    await act(async () => {
+      render(<GawinNatin {...h.props} activity={gawin} stage="A" step={0} maxChoices={2} itemOrder={[]} />);
+    });
+    expect(h.spoken[0]).toBe('instr.gawin-natin');
+    const shown = screen.getByTestId('gawin').dataset.card!;
+    expect(screen.getByTestId('gawin-text').textContent).toBe(t('fil', shown));
+    fireEvent.click(screen.getByTestId('gawin-done'));
+    fireEvent.click(screen.getByTestId('gawin-done'));
+    expect(h.finish).toHaveBeenCalledTimes(1);
+    expect(h.reports).toHaveLength(1);
+    expect(h.reports[0]).toMatchObject({ scored: false, itemId: shown });
+    expect(h.reports[0].competencies.length).toBeGreaterThan(0);
+  });
+
+  it('"another one" shows the next card, and the buttons are big enough with no more than two choices', async () => {
+    const h = harness();
+    await act(async () => {
+      render(<GawinNatin {...h.props} activity={gawin} stage="A" step={0} maxChoices={2} itemOrder={[]} />);
+    });
+    const first = screen.getByTestId('gawin').dataset.card;
+    expect(screen.getAllByRole('button').filter((b) => b.classList.contains('gawin-button'))).toHaveLength(2);
+    await act(async () => { fireEvent.click(screen.getByTestId('gawin-another')); });
+    expect(screen.getByTestId('gawin').dataset.card).not.toBe(first);
+    expect(h.finish).not.toHaveBeenCalled();
+    expect(h.reports).toHaveLength(0);
+  });
 });

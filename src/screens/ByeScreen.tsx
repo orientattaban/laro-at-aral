@@ -6,12 +6,15 @@ import { content, getItem } from '../content';
 import { Butil } from '../components/Butil';
 import { HoldButton, ParentIcon } from '../components/HoldButton';
 import { Picture } from '../components/Picture';
-import { playClip } from '../core/audio';
+import { playClip, stopSpeech } from '../core/audio';
+import type { StageId } from '../content/types';
 import { t } from '../core/i18n';
 import { store, useSave } from '../core/store';
 
-export function pickCard(level: number, faith: boolean, counter: number) {
-  const cards = content.cards.filter((c) => c.level <= level && (faith || !c.faith));
+export function pickCard(level: number, stage: StageId, faith: boolean, counter: number) {
+  const cards = content.cards.filter(
+    (c) => c.level <= level && (c.level < level || stage === 'B' || c.stage === 'A') && (faith || !c.faith),
+  );
   if (cards.length === 0) return null;
   return cards[counter % cards.length];
 }
@@ -21,13 +24,22 @@ export function ByeScreen({ kind, onParent }: { kind: 'session-over' | 'daily-ov
   const lang = settings.language;
   const textKey = kind === 'daily-over' ? 'bye.daily' : 'bye.session';
   const card = useMemo(
-    () => pickCard(settings.level, settings.faith, store.get().progress.playCounter),
-    [settings.level, settings.faith],
+    () => pickCard(settings.level, settings.stage, settings.faith, store.get().progress.playCounter),
+    [settings.level, settings.stage, settings.faith],
   );
 
+  // Butil says goodbye, then the card is read aloud for the grown-up.
   useEffect(() => {
-    void playClip(lang, textKey);
-  }, [lang, textKey]);
+    let cancelled = false;
+    void (async () => {
+      await playClip(lang, textKey);
+      if (!cancelled && card) await playClip(lang, card.text);
+    })();
+    return () => {
+      cancelled = true;
+      stopSpeech();
+    };
+  }, [lang, textKey, card]);
 
   return (
     <div className="screen bye" data-testid="bye" data-kind={kind}>

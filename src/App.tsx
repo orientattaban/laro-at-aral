@@ -2,6 +2,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ParentGate } from './components/ParentGate';
 import { Butil } from './components/Butil';
+import { getActivity } from './content';
+import { isOffScreen } from './engines/registry';
 import { unlockAudio } from './core/audio';
 import { dayKey } from './core/dates';
 import { t } from './core/i18n';
@@ -97,9 +99,11 @@ export function App() {
   useEffect(() => {
     if (!ready) return;
     const id = setInterval(() => {
-      const name = screenRef.current.name;
-      const playing = name === 'map' || name === 'place' || name === 'activity';
+      const current = screenRef.current;
+      const playing = current.name === 'map' || current.name === 'place' || current.name === 'activity';
       if (!playing || gateRef.current || document.visibilityState !== 'visible') return;
+      // Gawin natin is done away from the screen, so it is not screen time.
+      if (current.name === 'activity' && isOffScreen(getActivity(current.activityId))) return;
       store.set((d) => {
         const key = dayKey();
         return { ...d, usage: { ...d.usage, [key]: addPlayTime(d.usage[key] ?? newDayUsage(), 1) } };

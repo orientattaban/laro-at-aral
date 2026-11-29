@@ -20,7 +20,9 @@ Nothing in this folder contains the child's name, photo or birthday. Her name is
 | Narration in Filipino and English (Butil and Teacher Liza) | Done: all 306 clips approved |
 | Start screen and app icon with the real Ading and Butil | Done |
 | Filipino and Ilokano spreadsheet for the family (`npm run lang:sheet`) | Ready; waiting for the family |
-| Gawin natin as a game, the rest of the Parent Corner, Android app | Phase 3, part 2 |
+| Gawin natin as a game in each place (a card to do together, away from the screen; its time is not counted as screen time) | Done; its 26 new voice lines wait for your wording check |
+| Parent Corner: off-screen practice with pictures, play time for the last 7 days, a Stage B hint, sources of every card, skill and word | Done |
+| Android app | Waiting until you ask (app ID and signing key still to decide) |
 
 ## How to run it on the laptop
 
@@ -99,7 +101,7 @@ This checks the lesson files against the project rules, and the logic for diffic
 npm run test:offline
 ```
 
-This opens the built app in a real browser, switches the server off, and proves the game still opens, plays and saves, and that it never contacts another server. Run `npm run build` first. One of these tests waits a real minute for the play-time limit, so the whole run takes about two minutes.
+This opens the built app in a real browser, switches the server off, and proves the game still opens, plays and saves, and that it never contacts another server. Run `npm run build` first. Two of these tests wait more than a real minute (the play-time limit, and proving that Gawin natin time is not counted), so the whole run takes about five minutes.
 
 ## How to add a lesson
 
@@ -122,7 +124,9 @@ npm run lang:sync
 npm test
 ```
 
-The engines you can use today are `tap-and-hear`, `find-it`, `match-pairs`, `sort`, `count`, `puzzle`, `hide-and-find` and `sing-and-move`. Look at `content/activities/level1/cdc.json` and `bukid.json` for an example of each.
+The engines you can use today are `tap-and-hear`, `find-it`, `match-pairs`, `sort`, `count`, `puzzle`, `hide-and-find`, `sing-and-move` and `gawin-natin`. Look at `content/activities/level1/cdc.json` and `bukid.json` for an example of each, and `gawin-natin.json` for Gawin natin.
+
+**To add a Gawin natin card**, copy a card in `content/gawin-natin/level1.json` and change its `id`, `text`, `tile` (a picture), `stage` ("A" for age 2, "B" for age 3), `competencies` (the skills it practises) and `source`. Add its words to `fil.json` and `en.json`, then put its `id` in the `cards` list of a Gawin natin game in `content/activities/level1/gawin-natin.json`.
 
 ## How to add a narration clip
 
@@ -199,6 +203,9 @@ A phone that already installed the game gets the new version by itself the next 
 | Words come back for review after 1, 2, 4, 7 and 14 days | A simple, well-known spacing | `src/core/review.ts` |
 | Progress labels are words (Nagsisimula, Umuunlad, Kaya na), not scores | LRP 1 page 16: ratings for young children should be descriptive | `src/core/mastery.ts` |
 | After goodbye, only a parent can allow more play that day | So the limit means something | `src/core/session.ts` |
+| Time with a Gawin natin card open is not counted as screen time | It is done together, away from the screen | `offScreen` in `src/engines/registry.ts` |
+| Once Gawin natin was done in a place today, the other games go first there | So it does not take a tile every visit | `src/core/scheduler.ts` |
+| The Stage B hint appears when 3 of 4 skills asked in Stage A games show "Umuunlad" or better | Only a hint; you still switch the stage | `src/core/parent.ts` |
 | When time runs out mid-game, the child finishes the current question first | Standards and Guidelines page 28: children are not rushed to stop | `src/screens/ActivityScreen.tsx` |
 | Faith content is off until a parent switches it on | From your brief | Parent Corner |
 

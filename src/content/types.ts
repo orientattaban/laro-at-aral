@@ -151,12 +151,22 @@ export interface SortActivity extends ActivityBase {
   rounds: SortRound[];
 }
 
-export type Activity = ItemActivity | SortActivity | CountActivity | SingActivity;
+export interface GawinActivity extends ActivityBase {
+  engine: 'gawin-natin';
+  /** Ids of cards in content/gawin-natin; one is shown per play */
+  cards: string[];
+}
+
+export type Activity = ItemActivity | SortActivity | CountActivity | SingActivity | GawinActivity;
 
 export interface GawinNatinCard extends Sourced {
   id: string;
   level: number;
+  /** Earliest stage the card suits (A = age 2, B = age 3) */
+  stage: StageId;
   theme: string;
+  /** Competencies the card practises; the Parent Corner suggests it while these are not yet "Kaya na" */
+  competencies: string[];
   text: string;
   tile: string;
   faith: boolean;

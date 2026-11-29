@@ -61,6 +61,14 @@ export function getActivity(id: string): Activity {
   return activity;
 }
 
+const cardMap = new Map(content.cards.map((c) => [c.id, c]));
+
+export function getCard(id: string): GawinNatinCard {
+  const card = cardMap.get(id);
+  if (!card) throw new Error(`Unknown Gawin natin card: ${id}`);
+  return card;
+}
+
 export function getCompetency(id: string): Competency | undefined {
   return competencyMap.get(id);
 }

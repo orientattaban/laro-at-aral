@@ -61,6 +61,8 @@ for (const key of Object.keys(lang.fil)) if (key.startsWith('num.')) add(key, 'T
 for (const key of Object.keys(lang.fil)) if (key.startsWith('hide.')) add(key, 'Butil', 'feedback');
 for (const key of Object.keys(lang.fil)) if (key.startsWith('chant.')) add(key, 'Butil', 'chant');
 for (const key of Object.keys(lang.fil)) if (key.startsWith('sing.')) add(key, 'Butil', 'instruction');
+// Gawin natin cards: read aloud in the Gawin natin game and on the goodbye screen, for the grown-up.
+for (const card of readAll('content/gawin-natin', 'cards')) add(card.text, 'Butil', 'card');
 
 // ---- Pronunciation notes I am fairly sure of (stressed syllable in capitals). Please check. ----
 // The speech service reads these notes as guidance, never aloud.
@@ -81,8 +83,10 @@ const STRESS = {
   palakpak: 'pa-lak-PAK', padyak: 'pad-YAK', tapik: 'ta-PIK', tuhod: 'TU-hod', ikot: 'I-kot', tigil: 'TI-gil',
 };
 
+const CARD_NOTE = 'Spoken to the grown-up beside the child: calm, friendly, a little faster than for the child.';
+
 function noteFor(code, text, group) {
-  if (code !== 'fil') return group === 'word' ? 'Say the word once, clearly.' : group === 'chant' ? 'A rhythmic chant, spoken in time to a slow beat; equal stress on each count.' : '';
+  if (code !== 'fil') return group === 'word' ? 'Say the word once, clearly.' : group === 'chant' ? 'A rhythmic chant, spoken in time to a slow beat; equal stress on each count.' : group === 'card' ? CARD_NOTE : '';
   const found = [];
   for (const word of text.replace(/[.,!?]/g, '').split(/\s+/)) {
     const bare = word.replace(/^(ang|si|ng|na)$/i, '');
@@ -92,6 +96,7 @@ function noteFor(code, text, group) {
   const parts = [];
   if (group === 'word') parts.push('Say the word once, clearly.');
   if (group === 'chant') parts.push('A rhythmic chant, spoken in time to a slow beat; equal stress on each count.');
+  if (group === 'card') parts.push(CARD_NOTE);
   if (found.length) parts.push(`Stress: ${found.join('; ')}.`);
   return parts.join(' ');
 }

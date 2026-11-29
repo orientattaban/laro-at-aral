@@ -1,10 +1,14 @@
 {
-  "note": "Off-screen activity cards for the adult and child. One is shown when play time is up. The wording is ours; the topic of each card comes from the source named.",
+  "note": "Off-screen activity cards for the adult and child. They are played in the Gawin natin game and one is shown when play time is up. The wording is ours; the topic of each card comes from the source named. stage = earliest stage the card suits; competencies = what it practises (the Parent Corner suggests a card while these are not yet Kaya na).",
   "cards": [
     {
       "id": "gn.pamilya.litrato",
       "level": 1,
+      "stage": "A",
       "theme": "pamilya",
+      "competencies": [
+        "l1.pamilya.kasapi"
+      ],
       "text": "gn.pamilya.litrato",
       "tile": "pamilya.pamilya",
       "faith": false,
@@ -18,7 +22,11 @@
     {
       "id": "gn.ako.damdamin",
       "level": 1,
+      "stage": "A",
       "theme": "ako",
+      "competencies": [
+        "l1.ako.damdamin"
+      ],
       "text": "gn.ako.damdamin",
       "tile": "damdamin.masaya",
       "faith": false,
@@ -32,7 +40,11 @@
     {
       "id": "gn.pamilya.hugas",
       "level": 1,
+      "stage": "A",
       "theme": "pamilya",
+      "competencies": [
+        "l1.pamilya.gamit"
+      ],
       "text": "gn.pamilya.hugas",
       "tile": "gamit.sabon",
       "faith": false,
@@ -46,7 +58,12 @@
     {
       "id": "gn.pamilya.hapag",
       "level": 1,
+      "stage": "A",
       "theme": "pamilya",
+      "competencies": [
+        "l1.pamilya.gamit",
+        "l1.pamilya.pagkain"
+      ],
       "text": "gn.pamilya.hapag",
       "tile": "gamit.plato",
       "faith": false,
@@ -60,7 +77,12 @@
     {
       "id": "gn.ako.tsinelas",
       "level": 1,
+      "stage": "B",
       "theme": "ako",
+      "competencies": [
+        "l1.kasanayan.laki",
+        "l1.kasanayan.pagpapares"
+      ],
       "text": "gn.ako.tsinelas",
       "tile": "gamit.tsinelas",
       "faith": false,
@@ -74,7 +96,11 @@
     {
       "id": "gn.komunidad.hayop",
       "level": 1,
+      "stage": "A",
       "theme": "komunidad",
+      "competencies": [
+        "l1.komunidad.hayop"
+      ],
       "text": "gn.komunidad.hayop",
       "tile": "komunidad.aso",
       "faith": false,
@@ -88,7 +114,11 @@
     {
       "id": "gn.komunidad.produkto",
       "level": 1,
+      "stage": "A",
       "theme": "komunidad",
+      "competencies": [
+        "l1.komunidad.produkto"
+      ],
       "text": "gn.komunidad.produkto",
       "tile": "pagkain.mais",
       "faith": false,
@@ -102,7 +132,11 @@
     {
       "id": "gn.mundo.panahon",
       "level": 1,
+      "stage": "A",
       "theme": "mundo",
+      "competencies": [
+        "l1.mundo.panahon"
+      ],
       "text": "gn.mundo.panahon",
       "tile": "mundo.maaraw",
       "faith": false,
@@ -116,7 +150,11 @@
     {
       "id": "gn.mundo.katawan",
       "level": 1,
+      "stage": "A",
       "theme": "mundo",
+      "competencies": [
+        "l1.mundo.katawan"
+      ],
       "text": "gn.mundo.katawan",
       "tile": "mundo.mata",
       "faith": false,
@@ -130,7 +168,11 @@
     {
       "id": "gn.kasanayan.bilang",
       "level": 1,
+      "stage": "B",
       "theme": "kasanayan",
+      "competencies": [
+        "l1.kasanayan.bilang"
+      ],
       "text": "gn.kasanayan.bilang",
       "tile": "pagkain.mangga",
       "faith": false,
@@ -144,7 +186,11 @@
     {
       "id": "gn.kasanayan.hanap",
       "level": 1,
+      "stage": "A",
       "theme": "kasanayan",
+      "competencies": [
+        "l1.kasanayan.hanap"
+      ],
       "text": "gn.kasanayan.hanap",
       "tile": "gamit.banig",
       "faith": false,
@@ -158,7 +204,11 @@
     {
       "id": "gn.kasanayan.galaw",
       "level": 1,
+      "stage": "A",
       "theme": "kasanayan",
+      "competencies": [
+        "l1.kasanayan.galaw"
+      ],
       "text": "gn.kasanayan.galaw",
       "tile": "mundo.kamay",
       "faith": false,

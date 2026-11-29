@@ -198,6 +198,17 @@ function EngineBadge({ engine }: { engine: string }) {
           <path d="M40 32 L84 22" stroke={ink} strokeWidth="7" />
         </Svg>
       );
+    case 'gawin-natin':
+      // A grown-up and a child holding hands: "let's do it together".
+      return (
+        <Svg>
+          <circle cx="32" cy="20" r="11" fill={PALETTE.clay} stroke={ink} strokeWidth="4" />
+          <path d="M18 92 V58 Q18 36 32 36 Q46 36 46 58 V92 Z" fill={PALETTE.sky} stroke={ink} strokeWidth="5" strokeLinejoin="round" />
+          <circle cx="72" cy="46" r="9" fill={PALETTE.clay} stroke={ink} strokeWidth="4" />
+          <path d="M61 92 V72 Q61 58 72 58 Q83 58 83 72 V92 Z" fill={PALETTE.corn} stroke={ink} strokeWidth="5" strokeLinejoin="round" />
+          <path d="M44 64 Q54 72 63 70" fill="none" stroke={ink} strokeWidth="6" strokeLinecap="round" />
+        </Svg>
+      );
     default:
       return (
         <Svg>

@@ -48,7 +48,8 @@ export function ActivityScreen({
       level.stages[level.stages.length - 1];
     const maxStep = engine.maxStep(stage.maxChoices);
     const primary = activity.competencies[0];
-    const items = 'items' in activity ? activity.items : [];
+    // Gawin natin cards are ordered like items: the one not done for longest comes first.
+    const items = 'items' in activity ? activity.items : 'cards' in activity ? activity.cards : [];
     let reviewExtras: string[] = [];
     if (engine.mixesReview) {
       const others = eligibleActivities(content.activities, data.settings)

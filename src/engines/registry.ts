@@ -6,6 +6,7 @@ import type { ComponentType } from 'react';
 import type { Activity, EngineId, StageId } from '../content/types';
 import { Count } from './Count';
 import { FindIt } from './FindIt';
+import { GawinNatin } from './GawinNatin';
 import { HideAndFind, hideSpotCount } from './HideAndFind';
 import { MatchPairs } from './MatchPairs';
 import { Puzzle } from './Puzzle';
@@ -24,6 +25,8 @@ interface EngineEntry {
   mixesReview: boolean;
   /** The engine shows Butil itself, so the side column shows only the buttons */
   ownButil?: boolean;
+  /** Played away from the screen: the play-time clock pauses while it is open */
+  offScreen?: boolean;
 }
 
 export const ENGINES: Partial<Record<EngineId, EngineEntry>> = {
@@ -35,7 +38,13 @@ export const ENGINES: Partial<Record<EngineId, EngineEntry>> = {
   puzzle: { component: Puzzle, maxStep: () => 2, mixesReview: false },
   'hide-and-find': { component: HideAndFind, maxStep: (maxChoices) => hideSpotCount(9, maxChoices) - 2, mixesReview: false, ownButil: true },
   'sing-and-move': { component: SingAndMove, maxStep: () => 0, mixesReview: false, ownButil: true },
+  'gawin-natin': { component: GawinNatin, maxStep: () => 0, mixesReview: false, offScreen: true },
 };
+
+/** Is this activity done away from the screen (so its time is not screen time)? */
+export function isOffScreen(activity: Activity): boolean {
+  return ENGINES[activity.engine]?.offScreen === true;
+}
 
 export function engineFor(activity: Activity): EngineEntry {
   const entry = ENGINES[activity.engine];

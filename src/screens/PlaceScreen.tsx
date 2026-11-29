@@ -26,7 +26,7 @@ export function PlaceScreen({
 
   // Chosen when the place opens, from what has been played least recently.
   const tiles = useMemo(
-    () => pickTiles(eligibleActivities(content.activities, settings, placeId), store.get().progress.activities, undefined, settings.stage),
+    () => pickTiles(eligibleActivities(content.activities, settings, placeId), store.get().progress.activities, undefined, settings.stage, dayKey()),
     [settings, placeId],
   );
   const played = store.get().progress.activities;

@@ -227,6 +227,49 @@ test('when play time is up, Butil says goodbye and only a parent can continue', 
   await expect(page.getByTestId('map')).toBeVisible();
 });
 
+test('Gawin natin: a card to do together, its time is not screen time, then it rests for the day', async ({ page }) => {
+  // This test stays on the card for over a minute of a one-minute session, so it is allowed more time.
+  test.setTimeout(150_000);
+  await page.setViewportSize({ width: 640, height: 360 });
+  await page.goto('/');
+  await tapStart(page);
+  await openParentCorner(page);
+  await page.getByTestId('session-minutes').fill('1');
+  await page.getByTestId('parent-back').click();
+  await page.getByTestId('place-bahay').click();
+  await page.locator('[data-testid=tile][data-engine=gawin-natin]').click();
+  await expect(page.getByTestId('gawin')).toBeVisible();
+  await expect(page.getByTestId('gawin-text')).not.toBeEmpty();
+
+  // Big buttons for small fingers, and only two of them.
+  const sizes = await page.locator('.gawin-button').evaluateAll((list) => list.map((b) => b.getBoundingClientRect()));
+  expect(sizes).toHaveLength(2);
+  for (const s of sizes) {
+    expect(s.width).toBeGreaterThanOrEqual(72);
+    expect(s.height).toBeGreaterThanOrEqual(72);
+  }
+
+  // Longer than the whole session. If this counted as screen time, "we did it" would lead to goodbye.
+  await page.waitForTimeout(65_000);
+  await page.getByTestId('gawin-another').click();
+  await page.getByTestId('gawin-done').click();
+  await expect(page.getByTestId('reward')).toBeVisible();
+  await expect(page.getByTestId('place')).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByTestId('bye')).toHaveCount(0);
+  // Done for today: the other games take its place.
+  await expect(page.locator('[data-testid=tile]')).toHaveCount(4);
+  await expect(page.locator('[data-testid=tile][data-engine=gawin-natin]')).toHaveCount(0);
+
+  // The Parent Corner remembers it and shows its source.
+  await page.getByTestId('back').click();
+  await openParentCorner(page);
+  await page.getByTestId('tab-progress').click();
+  await expect(page.getByTestId('practice-card').first()).toBeVisible();
+  await expect(page.getByTestId('week').locator('li')).toHaveCount(7);
+  await page.getByTestId('tab-sources').click();
+  await expect(page.getByTestId('source-card')).toHaveCount(12);
+});
+
 test('the start screen shows the real Ading and Butil picture and a big start button', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByTestId('splash')).toBeVisible();

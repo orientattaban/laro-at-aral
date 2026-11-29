@@ -281,5 +281,21 @@
   "gn.mundo.katawan": "Ituro ang mata, tainga, ilong at bibig habang sinasabi ang pangalan ng bawat isa.",
   "gn.kasanayan.bilang": "Bilangin nang sabay ang mga kutsara sa mesa, hanggang lima.",
   "gn.kasanayan.hanap": "Itago ang isang laruan sa ilalim ng unan habang nakatingin ang bata. Ipahanap ito.",
-  "gn.kasanayan.galaw": "Palakpak, padyak, tapik! Gumawa ng tunog at hayaang gayahin ito ng bata."
+  "gn.kasanayan.galaw": "Palakpak, padyak, tapik! Gumawa ng tunog at hayaang gayahin ito ng bata.",
+  "engine.gawin-natin": "Gawin natin",
+  "instr.gawin-natin": "Gawin natin ito nang magkasama! Tawagin si Nanay, si Tatay o ang kasama mo sa bahay.",
+  "gawin.done": "Nagawa na namin",
+  "gawin.another": "Iba pa",
+  "gawin.listen": "Pakinggan ulit",
+  "parent.practice.help": "Mga gawaing walang screen para sa mga kakayahang hindi pa \"Kaya na\". Puwede rin itong buksan sa laro: ang larong Gawin natin sa bawat lugar.",
+  "parent.practice.last": "Huling ginawa: {date}",
+  "parent.practice.never": "Hindi pa nagagawa",
+  "parent.practice.all": "Lahat ng Gawin natin ({count})",
+  "parent.week": "Oras ng laro sa huling pitong araw",
+  "parent.week.minutes": "{min} minuto",
+  "parent.week.help": "Hindi kasama ang oras sa Gawin natin, dahil ginagawa ito nang malayo sa screen.",
+  "parent.stage.ready": "Baka handa na sa Yugto B: {ready} sa {total} na kakayahan sa Yugto A ay \"Umuunlad\" o \"Kaya na\". Kayo pa rin ang magpapasya.",
+  "sources.cards": "Mga Gawin natin",
+  "sources.competencies": "Mga kakayahang sinusubaybayan",
+  "sources.items": "Mga salita at larawan ({count})"
 }

@@ -1,13 +1,15 @@
 // Parent Corner. Reached only through the parent gate.
 // This is the one part of the app that needs reading; it is for grown-ups.
 import { useEffect, useRef, useState } from 'react';
-import { content, getCompetency, getStage, languageReady } from '../content';
-import type { Activity, AreaId, Lang, StageId } from '../content/types';
+import { content, getCompetency, getItem, getStage, languageReady } from '../content';
+import type { Activity, AreaId, GawinNatinCard, Lang, Sourced, StageId } from '../content/types';
+import { Picture } from '../components/Picture';
 import { missingClips } from '../core/audio';
 import { dayKey } from '../core/dates';
 import { t } from '../core/i18n';
 import { masteryLabel } from '../core/mastery';
 import type { MasteryLabel } from '../core/mastery';
+import { cardLastDone, cardsForChild, recentPlay, stageAReadiness, suggestCards, suggestStageB } from '../core/parent';
 import type { SaveData, Settings } from '../core/save';
 import { emptyProgress } from '../core/save';
 import { eligibleActivities } from '../core/scheduler';
@@ -50,6 +52,8 @@ function SettingsTab({ lang }: { lang: Lang }) {
   const sessionMinutes = settings.sessionMinutes ?? stage?.sessionMinutes ?? 10;
   const state = timeState(usage, sessionLimitSeconds(settings), settings.dailyCapMinutes * 60);
   const iloReady = languageReady('ilo');
+  const progress = useSave((d) => d.progress);
+  const readiness = stageAReadiness(content.activities, progress, settings.level);
 
   return (
     <div className="parent-section">
@@ -93,6 +97,9 @@ function SettingsTab({ lang }: { lang: Lang }) {
             </label>
           ))}
         </div>
+        {settings.stage === 'A' && suggestStageB(readiness) && (
+          <p className="note stage-hint" data-testid="stage-hint">{t(lang, 'parent.stage.ready', readiness)}</p>
+        )}
       </fieldset>
 
       <fieldset className="field">
@@ -171,16 +178,40 @@ function SettingsTab({ lang }: { lang: Lang }) {
   );
 }
 
+/** A day like "2026-11-29" as "Sab, Nob 29" or "Sat, Nov 29", using the phone's own calendar names. */
+export function formatDay(key: string, lang: Lang): string {
+  const [y, m, d] = key.split('-').map(Number);
+  try {
+    return new Date(y, m - 1, d).toLocaleDateString(lang === 'en' ? 'en-PH' : 'fil-PH', {
+      weekday: 'short', month: 'short', day: 'numeric',
+    });
+  } catch {
+    return key;
+  }
+}
+
+function PracticeCard({ card, lang, last }: { card: GawinNatinCard; lang: Lang; last: string | null }) {
+  const tile = getItem(card.tile);
+  return (
+    <li className="practice-card" data-testid="practice-card" data-card={card.id}>
+      <span className="practice-picture"><Picture image={tile.image} label={t(lang, tile.text)} /></span>
+      <span className="practice-words">
+        <span>{t(lang, card.text)}</span>
+        <small>{last ? t(lang, 'parent.practice.last', { date: formatDay(last, lang) }) : t(lang, 'parent.practice.never')}</small>
+      </span>
+    </li>
+  );
+}
+
 function ProgressTab({ lang }: { lang: Lang }) {
   const progress = useSave((d) => d.progress);
   const settings = useSave((d) => d.settings);
+  const usage = useSave((d) => d.usage);
   const competencies = content.competencies.filter((c) => c.level <= settings.level);
-  const needsPractice = new Set(
-    competencies.filter((c) => masteryLabel(progress.competencies[c.id]) !== 'can').map((c) => c.theme),
-  );
-  const cards = content.cards
-    .filter((c) => c.level <= settings.level && (settings.faith || !c.faith) && needsPractice.has(c.theme))
-    .slice(0, 4);
+  const suggested = suggestCards(content.cards, progress, settings);
+  const allCards = cardsForChild(content.cards, settings);
+  const week = recentPlay(usage, dayKey());
+  const barMax = Math.max(settings.dailyCapMinutes, ...week.map((w) => w.minutes), 1);
 
   return (
     <div className="parent-section">
@@ -209,9 +240,34 @@ function ProgressTab({ lang }: { lang: Lang }) {
         );
       })}
       <h3>{t(lang, 'parent.practice')}</h3>
-      <ul className="practice-list">
-        {cards.map((card) => <li key={card.id}>{t(lang, card.text)}</li>)}
+      <p className="note">{t(lang, 'parent.practice.help')}</p>
+      <ul className="practice-list" data-testid="practice">
+        {suggested.map((card) => (
+          <PracticeCard key={card.id} card={card} lang={lang} last={cardLastDone(card, progress)} />
+        ))}
       </ul>
+      <details className="parent-more">
+        <summary>{t(lang, 'parent.practice.all', { count: allCards.length })}</summary>
+        <ul className="practice-list">
+          {allCards.map((card) => (
+            <PracticeCard key={card.id} card={card} lang={lang} last={cardLastDone(card, progress)} />
+          ))}
+        </ul>
+      </details>
+
+      <h3>{t(lang, 'parent.week')}</h3>
+      <ul className="week-list" data-testid="week">
+        {week.map(({ day, minutes }) => (
+          <li key={day} data-day={day} data-minutes={minutes}>
+            <span className="week-day">{formatDay(day, lang)}</span>
+            <span className="week-bar" aria-hidden="true">
+              <i style={{ width: `${Math.round((minutes / barMax) * 100)}%` }} />
+            </span>
+            <span className="week-minutes">{t(lang, 'parent.week.minutes', { min: minutes })}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="note">{t(lang, 'parent.week.help')}</p>
     </div>
   );
 }
@@ -225,9 +281,27 @@ function StatusMark({ status, lang }: { status: string; lang: Lang }) {
   );
 }
 
+function SourceRow({ title, thing, lang, testId }: { title: string; thing: Sourced; lang: Lang; testId: string }) {
+  const doc = content.sources[thing.source.doc];
+  return (
+    <li data-testid={testId} data-status={thing.status}>
+      <div className="source-title">{title}</div>
+      <div className="source-ref">
+        {doc?.publisher}
+        {thing.source.page !== null ? `, ${t(lang, 'sources.page')} ${thing.source.page}` : ''}
+        : {thing.source.ref}
+      </div>
+      <StatusMark status={thing.status} lang={lang} />
+    </li>
+  );
+}
+
 function SourcesTab({ lang }: { lang: Lang }) {
   const settings = useSave((d) => d.settings);
   const activities = eligibleActivities(content.activities, { ...settings, stage: 'B', faith: true });
+  // Every stage and the faith cards too, so the parent can see what exists before switching it on.
+  const cards = content.cards.filter((c) => c.level <= settings.level);
+  const competencies = content.competencies.filter((c) => c.level <= settings.level);
   return (
     <div className="parent-section">
       <p className="note">{t(lang, 'sources.help')}</p>
@@ -239,21 +313,30 @@ function SourcesTab({ lang }: { lang: Lang }) {
       </ul>
       <h3>{t(lang, 'sources.lessons')}</h3>
       <ul className="source-list">
-        {activities.map((activity) => {
-          const doc = content.sources[activity.source.doc];
-          return (
-            <li key={activity.id} data-testid="source-row" data-status={activity.status}>
-              <div className="source-title">{activityLabel(activity, lang)}</div>
-              <div className="source-ref">
-                {doc?.publisher}
-                {activity.source.page !== null ? `, ${t(lang, 'sources.page')} ${activity.source.page}` : ''}
-                : {activity.source.ref}
-              </div>
-              <StatusMark status={activity.status} lang={lang} />
-            </li>
-          );
-        })}
+        {activities.map((activity) => (
+          <SourceRow key={activity.id} title={activityLabel(activity, lang)} thing={activity} lang={lang} testId="source-row" />
+        ))}
       </ul>
+      <h3>{t(lang, 'sources.cards')}</h3>
+      <ul className="source-list">
+        {cards.map((card) => (
+          <SourceRow key={card.id} title={t(lang, card.text)} thing={card} lang={lang} testId="source-card" />
+        ))}
+      </ul>
+      <h3>{t(lang, 'sources.competencies')}</h3>
+      <ul className="source-list">
+        {competencies.map((c) => (
+          <SourceRow key={c.id} title={`${t(lang, c.title)} (${t(lang, `area.${c.area}`)})`} thing={c} lang={lang} testId="source-competency" />
+        ))}
+      </ul>
+      <details className="parent-more">
+        <summary>{t(lang, 'sources.items', { count: content.items.length })}</summary>
+        <ul className="source-list">
+          {content.items.map((item) => (
+            <SourceRow key={item.id} title={t(lang, item.text)} thing={item} lang={lang} testId="source-item" />
+          ))}
+        </ul>
+      </details>
     </div>
   );
 }

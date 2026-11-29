@@ -1,0 +1,41 @@
+{
+  "note": "Gawin natin (engine 15): one card from content/gawin-natin is shown per play, for the grown-up and the child to do together away from the screen. Play time does not count while the card is open. Cards meant for Stage B (age 3) are skipped at Stage A. Nothing is scored: doing it together marks the card's competencies as tried.",
+  "activities": [
+    {
+      "id": "l1.bahay.gawin",
+      "engine": "gawin-natin",
+      "level": 1, "stage": "A", "place": "bahay", "theme": "pamilya",
+      "competencies": ["l1.pamilya.kasapi", "l1.ako.damdamin", "l1.pamilya.gamit", "l1.pamilya.pagkain", "l1.kasanayan.laki", "l1.kasanayan.pagpapares"],
+      "instruction": "instr.gawin-natin",
+      "tile": "draw:engine:gawin-natin",
+      "cards": ["gn.pamilya.litrato", "gn.ako.damdamin", "gn.pamilya.hugas", "gn.pamilya.hapag", "gn.ako.tsinelas"],
+      "faith": false,
+      "source": { "doc": "lrp1", "page": 16, "ref": "Component 7: Family-School-Community Partnership: involve the parents. Also ECCD Standards p.32, Area VI: parents are the primary educators of their young children; p.33, 5.1: continue the Center's activities at home (e.g. hand washing)" },
+      "status": "verified"
+    },
+    {
+      "id": "l1.cdc.gawin",
+      "engine": "gawin-natin",
+      "level": 1, "stage": "A", "place": "cdc", "theme": "mundo",
+      "competencies": ["l1.mundo.katawan", "l1.kasanayan.bilang", "l1.kasanayan.galaw"],
+      "instruction": "instr.gawin-natin",
+      "tile": "draw:engine:gawin-natin",
+      "cards": ["gn.mundo.katawan", "gn.kasanayan.galaw", "gn.kasanayan.bilang"],
+      "faith": false,
+      "source": { "doc": "lrp1", "page": 16, "ref": "Component 7: Family-School-Community Partnership: involve the parents. Also ECCD Standards p.32, Area VI: parents are the primary educators of their young children" },
+      "status": "verified"
+    },
+    {
+      "id": "l1.bukid.gawin",
+      "engine": "gawin-natin",
+      "level": 1, "stage": "A", "place": "bukid", "theme": "komunidad",
+      "competencies": ["l1.komunidad.hayop", "l1.komunidad.produkto", "l1.mundo.panahon", "l1.kasanayan.hanap"],
+      "instruction": "instr.gawin-natin",
+      "tile": "draw:engine:gawin-natin",
+      "cards": ["gn.komunidad.hayop", "gn.komunidad.produkto", "gn.mundo.panahon", "gn.kasanayan.hanap"],
+      "faith": false,
+      "source": { "doc": "lrp1", "page": 16, "ref": "Component 7: Family-School-Community Partnership: involve the parents. Also ECCD Standards p.32, Area VI: parents are the primary educators of their young children; p.33, 7: community trips to learn about the environment" },
+      "status": "verified"
+    }
+  ]
+}

@@ -281,5 +281,21 @@
   "gn.mundo.katawan": "Point to the eyes, ears, nose and mouth while saying the name of each.",
   "gn.kasanayan.bilang": "Count the spoons on the table together, up to five.",
   "gn.kasanayan.hanap": "Hide a toy under a pillow while the child watches. Ask the child to find it.",
-  "gn.kasanayan.galaw": "Clap, stomp, pat! Make a sound pattern and let the child copy it."
+  "gn.kasanayan.galaw": "Clap, stomp, pat! Make a sound pattern and let the child copy it.",
+  "engine.gawin-natin": "Let's do it together",
+  "instr.gawin-natin": "Let's do this together! Call Mother, Father or a grown-up at home.",
+  "gawin.done": "We did it",
+  "gawin.another": "Another one",
+  "gawin.listen": "Listen again",
+  "parent.practice.help": "Activities away from the screen for skills that are not yet \"Can do it\". They can also be opened in the game: the Gawin natin game in each place.",
+  "parent.practice.last": "Last done: {date}",
+  "parent.practice.never": "Not done yet",
+  "parent.practice.all": "All Gawin natin cards ({count})",
+  "parent.week": "Play time in the last seven days",
+  "parent.week.minutes": "{min} minutes",
+  "parent.week.help": "Time in Gawin natin is not counted, because it is done away from the screen.",
+  "parent.stage.ready": "Maybe ready for Stage B: {ready} of {total} Stage A skills show \"Growing\" or \"Can do it\". You still decide.",
+  "sources.cards": "Gawin natin cards",
+  "sources.competencies": "Skills the game keeps track of",
+  "sources.items": "Words and pictures ({count})"
 }

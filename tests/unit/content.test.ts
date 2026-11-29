@@ -143,4 +143,40 @@ describe('the content checker catches mistakes', () => {
     (c.activities[0] as { engine: string }).engine = 'trace';
     expect(validateContent(c).join('\n')).toContain('not built yet');
   });
+
+  it('a Gawin natin game naming a card that does not exist, or a faith card outside the faith switch', () => {
+    const c = copy();
+    const gawin = c.activities.find((a) => a.engine === 'gawin-natin') as unknown as { cards: string[] };
+    gawin.cards.push('gn.wala');
+    c.cards[0].faith = true;
+    const problems = validateContent(c).join(' | ');
+    expect(problems).toContain('unknown card "gn.wala"');
+    expect(problems).toContain('faith card');
+  });
+
+  it('a Gawin natin game at Stage A with only Stage B cards', () => {
+    const c = copy();
+    const gawin = c.activities.find((a) => a.engine === 'gawin-natin') as unknown as { cards: string[] };
+    gawin.cards = c.cards.filter((card) => card.stage === 'B').map((card) => card.id);
+    expect(validateContent(c).join(' | ')).toContain('no card for its earliest stage A');
+  });
+
+  it('a card without a competency, or with an unknown one', () => {
+    const c = copy();
+    c.cards[0].competencies = [];
+    c.cards[1].competencies = ['l1.wala'];
+    const problems = validateContent(c).join(' | ');
+    expect(problems).toContain('names no competency');
+    expect(problems).toContain('unknown competency "l1.wala"');
+  });
+});
+
+describe('Gawin natin content', () => {
+  it('has 12 cards, every one used by a Gawin natin game in one of the three places', () => {
+    expect(content.cards.length).toBe(12);
+    const used = content.activities.flatMap((a) => (a.engine === 'gawin-natin' ? a.cards : []));
+    expect(new Set(used)).toEqual(new Set(content.cards.map((card) => card.id)));
+    const places = content.activities.filter((a) => a.engine === 'gawin-natin').map((a) => a.place);
+    expect(new Set(places)).toEqual(new Set(['bahay', 'cdc', 'bukid']));
+  });
 });

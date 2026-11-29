@@ -70,8 +70,19 @@ The family spreadsheet (`npm run lang:sheet`) lists every text. These are the on
 | `chant.ikot` | Ikot, ikot, umikot, isa, dalawa, tatlo! | natural for a rhyme? |
 | `sing.freeze` | Tigil! Huwag gagalaw! | the usual words for a freeze game? |
 
-## 7. Left for later, by design
+## 7. Gawin natin (added 29 November 2026, Phase 3 part 2)
+
+The Gawin natin game is cited to LRP 1 p.16 (Component 7: Family-School-Community Partnership, "involve the parents") and the ECCD Standards p.32 (Area VI: parents are the primary educators of their young children). Each of the 12 cards keeps its own source.
+
+| What I decided | My reading | Please check |
+| --- | --- | --- |
+| Which cards suit age 2 (Stage A) | All except the slippers card (big and small, LRP 2 p.23, age 3) and the counting card (count 1 to 10, LRP 2 p.24, age 3), which wait for Stage B | Agree? |
+| Which skill each card practises | Written in `content/gawin-natin/level1.json` under `competencies` | Agree? |
+| `instr.gawin-natin` | "Gawin natin ito nang magkasama! Tawagin si Nanay, si Tatay o ang kasama mo sa bahay." | Natural? Would you rather name someone else? |
+| The card texts are read aloud by Butil | They speak to the grown-up ("hayaang ituro ng bata...") | Would Teacher Liza's voice suit better? |
+
+## 8. Left for later, by design
 
 - Ilokano: every string is empty until an Ilokano speaker writes it. Nothing is machine-translated.
-- Narration for the new lines: waiting for your wording check (narration.csv rows with status "new"). Until then the new games show the words and stay silent.
-- Gawin natin as a game of its own (engine 15), and the Android app: next part of Phase 3.
+- Narration for the Gawin natin lines: 26 rows (13 Filipino, 13 English) wait for your wording check in narration.csv. Note: 8 Filipino clips (`instr.gawin-natin` and 7 cards) were already made on 29 November by a narration run in another work session, before your check. They are marked "generated", not approved, and are not in the saved history yet. If you change their wording, `npm run narration:csv` marks them "new" again and they are remade.
+- The Android app: waits until you ask.

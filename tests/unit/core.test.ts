@@ -8,6 +8,7 @@ import { currentStep, recordActivityPlayed, recordTrial } from '../../src/core/p
 import { isDue, newItemProgress, orderForPlay, pickReviewExtras, reviewItem } from '../../src/core/review';
 import { defaultSave, sanitizeSave } from '../../src/core/save';
 import { eligibleActivities, pickTiles } from '../../src/core/scheduler';
+import { cardLastDone, recentPlay, stageAReadiness, suggestCards, suggestStageB } from '../../src/core/parent';
 import {
   addPlayTime, allowAnotherSession, endSession, newDayUsage, pastGrace, timeState,
 } from '../../src/core/session';
@@ -213,12 +214,12 @@ describe('which games a place offers', () => {
   it('Stage A offers tapping games only', () => {
     const list = eligibleActivities(content.activities, settingsA, 'bahay');
     expect(list.length).toBeGreaterThan(0);
-    expect(new Set(list.map((a) => a.engine))).toEqual(new Set(['tap-and-hear', 'find-it']));
+    expect(new Set(list.map((a) => a.engine))).toEqual(new Set(['tap-and-hear', 'find-it', 'gawin-natin']));
   });
 
   it('Stage B adds Match pairs and Sort', () => {
     const engines = new Set(eligibleActivities(content.activities, settingsB, 'bahay').map((a) => a.engine));
-    expect(engines).toEqual(new Set(['tap-and-hear', 'find-it', 'match-pairs', 'sort']));
+    expect(engines).toEqual(new Set(['tap-and-hear', 'find-it', 'match-pairs', 'sort', 'gawin-natin']));
   });
 
   it('never shows more than four, and mixes game types', () => {
@@ -287,5 +288,73 @@ describe('languages and dates', () => {
     expect(dayKey(new Date(2026, 10, 17, 23, 59))).toBe('2026-11-17');
     expect(addDays('2026-11-30', 1)).toBe('2026-12-01');
     expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
+  });
+});
+
+describe('Gawin natin on the place screen', () => {
+  const settingsA = { ...defaultSave(30).settings };
+
+  it('shows the Gawin natin game, then lets other games go first once it was done today', () => {
+    const eligible = eligibleActivities(content.activities, settingsA, 'bahay');
+    const today = '2026-11-29';
+    expect(pickTiles(eligible, {}, 4, 'A', today).map((a) => a.engine)).toContain('gawin-natin');
+    const data = recordActivityPlayed(defaultSave(30), 'l1.bahay.gawin', today);
+    expect(pickTiles(eligible, data.progress.activities, 4, 'A', today).map((a) => a.engine)).not.toContain('gawin-natin');
+    // The next day it is back.
+    expect(pickTiles(eligible, data.progress.activities, 4, 'A', addDays(today, 1)).map((a) => a.engine)).toContain('gawin-natin');
+  });
+});
+
+describe('Parent Corner', () => {
+  const save = defaultSave(30);
+
+  it('suggests only cards for the child\'s stage, for skills not yet "Kaya na", least practised first', () => {
+    const a = suggestCards(content.cards, save.progress, save.settings);
+    expect(a.length).toBe(4);
+    expect(a.every((card) => card.stage === 'A')).toBe(true);
+    // Make every skill of the first suggestion "Kaya na": it is no longer suggested.
+    let data = save;
+    for (const day of ['2026-11-20', '2026-11-21']) {
+      for (let i = 0; i < 5; i++) {
+        for (const id of a[0].competencies) {
+          data = recordTrial(data, 'find-it', id, { competencies: [id], firstTry: true, scored: true }, day, 2);
+        }
+      }
+    }
+    for (const id of a[0].competencies) expect(masteryLabel(data.progress.competencies[id])).toBe('can');
+    expect(suggestCards(content.cards, data.progress, data.settings).map((c) => c.id)).not.toContain(a[0].id);
+    const b = suggestCards(content.cards, save.progress, { ...save.settings, stage: 'B' }, 99);
+    expect(b.some((card) => card.stage === 'B')).toBe(true);
+  });
+
+  it('remembers when a card was done together', () => {
+    const card = content.cards[0];
+    expect(cardLastDone(card, save.progress)).toBeNull();
+    const data = recordTrial(save, 'gawin-natin', card.competencies[0],
+      { competencies: card.competencies, itemId: card.id, firstTry: true, scored: false }, '2026-11-29', 0);
+    expect(cardLastDone(card, data.progress)).toBe('2026-11-29');
+    // Doing it together counts as tried, never as a score.
+    expect(masteryLabel(data.progress.competencies[card.competencies[0]])).toBe('starting');
+  });
+
+  it('lists the last seven days of play, oldest first, in whole minutes', () => {
+    const usage = { '2026-11-29': { ...newDayUsage(), seconds: 125 }, '2026-11-23': { ...newDayUsage(), seconds: 600 } };
+    const week = recentPlay(usage, '2026-11-29');
+    expect(week.map((w) => w.day)).toEqual(['2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29']);
+    expect(week.map((w) => w.minutes)).toEqual([10, 0, 0, 0, 0, 0, 2]);
+  });
+
+  it('hints at Stage B only when most Stage A skills are growing', () => {
+    const none = stageAReadiness(content.activities, save.progress, 1);
+    expect(none.total).toBeGreaterThan(0);
+    expect(suggestStageB(none)).toBe(false);
+    let data = save;
+    const ids = new Set(content.activities.filter((a) => a.stage === 'A' && ['find-it', 'hide-and-find'].includes(a.engine)).flatMap((a) => a.competencies));
+    for (const id of ids) {
+      for (let i = 0; i < 5; i++) data = recordTrial(data, 'find-it', id, { competencies: [id], firstTry: true, scored: true }, '2026-11-29', 2);
+    }
+    const all = stageAReadiness(content.activities, data.progress, 1);
+    expect(all.ready).toBe(all.total);
+    expect(suggestStageB(all)).toBe(true);
   });
 });

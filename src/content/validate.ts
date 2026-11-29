@@ -1,10 +1,10 @@
 // Checks the content files against the project rules. The test suite fails if
 // this returns any problem, so a mistake in a lesson file never reaches the child.
 import { ALL_ENGINES, MOVE_ACTIONS } from './types';
-import type { ContentBundle, CountActivity, SingActivity, Sourced, SortActivity } from './types';
+import type { ContentBundle, CountActivity, GawinActivity, SingActivity, Sourced, SortActivity } from './types';
 
 /** Engines that have code today. Content may only use these. */
-export const BUILT_ENGINES = ['tap-and-hear', 'find-it', 'match-pairs', 'sort', 'count', 'puzzle', 'hide-and-find', 'sing-and-move'];
+export const BUILT_ENGINES = ['tap-and-hear', 'find-it', 'match-pairs', 'sort', 'count', 'puzzle', 'hide-and-find', 'sing-and-move', 'gawin-natin'];
 
 /** Engines that need dragging, which a 2-year-old (Stage A) does not do. */
 const DRAG_ENGINES = ['sort', 'puzzle'];
@@ -176,6 +176,24 @@ export function validateContent(c: ContentBundle): string[] {
       if (!(sing.bpm >= 60 && sing.bpm <= 140)) problems.push(`${where}: bpm must be between 60 and 140`);
       needText('sing.freeze', where);
       needText('sing.resume', where);
+    } else if (act.engine === 'gawin-natin') {
+      const gawin = act as GawinActivity;
+      const cards = (gawin.cards ?? []).map((id) => c.cards.find((card) => card.id === id));
+      if (cards.length === 0) problems.push(`${where}: lists no cards`);
+      (gawin.cards ?? []).forEach((id, i) => {
+        const card = cards[i];
+        if (!card) {
+          problems.push(`${where}: unknown card "${id}"`);
+          return;
+        }
+        if (card.level !== act.level) problems.push(`${where}: card "${id}" is for level ${card.level}`);
+        if (card.faith && !act.faith) problems.push(`${where}: faith card "${id}" in a game that is not behind the faith switch`);
+      });
+      if (new Set(gawin.cards ?? []).size !== (gawin.cards ?? []).length) problems.push(`${where}: lists a card twice`);
+      if (!cards.some((card) => card && (card.stage === act.stage || card.stage === 'A'))) {
+        problems.push(`${where}: has no card for its earliest stage ${act.stage}`);
+      }
+      for (const key of ['gawin.done', 'gawin.another', 'gawin.listen']) needText(key, where);
     } else {
       const items = (act as { items?: string[] }).items ?? [];
       if (act.engine === 'count') {
@@ -204,6 +222,15 @@ export function validateContent(c: ContentBundle): string[] {
     needText(card.text, where);
     if (!itemIds.has(card.tile)) problems.push(`${where}: unknown tile item "${card.tile}"`);
     if (typeof card.faith !== 'boolean') problems.push(`${where}: "faith" must be true or false`);
+    if (card.stage !== 'A' && card.stage !== 'B') problems.push(`${where}: stage must be "A" or "B"`);
+    if (!Array.isArray(card.competencies) || card.competencies.length === 0) problems.push(`${where}: names no competency`);
+    for (const id of card.competencies ?? []) {
+      if (!competencyIds.has(id)) problems.push(`${where}: unknown competency "${id}"`);
+    }
+  }
+  const cardIds = c.cards.map((card) => card.id);
+  for (const id of new Set(cardIds)) {
+    if (cardIds.filter((x) => x === id).length > 1) problems.push(`card ${id}: duplicate id`);
   }
 
   return problems;
