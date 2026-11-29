@@ -17,7 +17,7 @@ Nothing in this folder contains the child's name, photo or birthday. Her name is
 | Progress saved on the device, export, import, reset | Done |
 | Works with no internet after the first opening | Done, tested automatically |
 | Real pictures from /raw-assets | Done |
-| Narration in Filipino and English (Butil and Teacher Liza) | 194 clips approved; 112 new lines waiting for your wording check |
+| Narration in Filipino and English (Butil and Teacher Liza) | Done: all 306 clips approved |
 | Start screen and app icon with the real Ading and Butil | Done |
 | Filipino and Ilokano spreadsheet for the family (`npm run lang:sheet`) | Ready; waiting for the family |
 | Gawin natin as a game, the rest of the Parent Corner, Android app | Phase 3, part 2 |
@@ -160,7 +160,7 @@ npm run narration -- --redo-speaker "Butil"
 
 If Google's free daily limit is reached, the run stops by itself, keeps what it made, and continues where it stopped the next time you run it. The free tier allows 10 requests a day, so up to 10 lines of one character go in one request and are cut apart afterwards; a recording that cannot be cut safely is not used, and those lines are tried again in smaller groups.
 
-**The daily run.** While clips were still missing, a hidden Windows scheduled task ("Laro at Aral narration") ran `npm run narration` each day at 12:30 pm and logged to `narration-log.txt`. It deleted itself on 25 November 2026 once every clip was made. For later changes, run `npm run narration` yourself; if the free limit stops it, run it again the next day.
+**The daily run.** While clips were still missing, a hidden Windows scheduled task ("Laro at Aral narration") ran `npm run narration` each day at 12:30 pm and logged to `narration-log.txt`. It deleted itself once every clip was made (last on 29 November 2026). For later changes, run `npm run narration` yourself; if the free limit stops it, run it again the next day.
 
 Ilokano has no voices until an Ilokano speaker has written the words. To see every clip the game is still missing:
 
