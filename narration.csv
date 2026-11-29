@@ -123,7 +123,7 @@ fil/item.mundo.maulap.find.mp3,Filipino,Butil,Alin ang maulap?,Stress: maulap: m
 fil/item.mundo.maulan.mp3,Filipino,Teacher Liza,maulan,"Say the word once, clearly. Stress: maulan: ma-U-lan.",approved
 fil/item.mundo.maulan.find.mp3,Filipino,Butil,Alin ang maulan?,Stress: maulan: ma-U-lan. say: Alin ang maúlan?,approved
 fil/item.mundo.mabagyo.mp3,Filipino,Teacher Liza,mabagyo,"Say the word once, clearly. Stress: mabagyo: ma-BAG-yo.",approved
-fil/item.mundo.mabagyo.find.mp3,Filipino,Butil,Alin ang mabagyo?,Stress: mabagyo: ma-BAG-yo.,approved
+fil/item.mundo.mabagyo.find.mp3,Filipino,Butil,Alin ang mabagyo?,Stress: mabagyo: ma-BAG-yo.,generated
 fil/sort.malaki.mp3,Filipino,Teacher Liza,malaki,"Say the word once, clearly. Stress: malaki: ma-la-KI.",approved
 fil/sort.maliit.mp3,Filipino,Teacher Liza,maliit,"Say the word once, clearly. Stress: maliit: ma-li-IT.",approved
 fil/sort.pula.mp3,Filipino,Teacher Liza,pula,"Say the word once, clearly. Stress: pula: pu-LA.",approved
@@ -144,8 +144,8 @@ fil/num.2.mp3,Filipino,Teacher Liza,dalawa,"Say the word once, clearly. Stress: 
 fil/num.3.mp3,Filipino,Teacher Liza,tatlo,"Say the word once, clearly. Stress: tatlo: tat-LO.",approved
 fil/num.4.mp3,Filipino,Teacher Liza,apat,"Say the word once, clearly. Stress: apat: A-pat.",approved
 fil/num.5.mp3,Filipino,Teacher Liza,lima,"Say the word once, clearly. Stress: lima: li-MA.",approved
-fil/hide.found.mp3,Filipino,Butil,Nandito ako!,,approved
-fil/hide.not-here.mp3,Filipino,Butil,Wala ako riyan.,,approved
+fil/hide.found.mp3,Filipino,Butil,Nandito ako!,,generated
+fil/hide.not-here.mp3,Filipino,Butil,Wala ako riyan.,,generated
 fil/chant.palakpak.mp3,Filipino,Butil,"Palakpak, palakpak, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: palakpak: pa-lak-PAK; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO.",approved
 fil/chant.padyak.mp3,Filipino,Butil,"Padyak, padyak, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: padyak: pad-YAK; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO.",approved
 fil/chant.tapik.mp3,Filipino,Butil,"Tapik, tapik sa tuhod, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: tapik: ta-PIK; tuhod: TU-hod; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO.",approved

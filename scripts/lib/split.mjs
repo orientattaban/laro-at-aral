@@ -115,6 +115,13 @@ export function chooseCuts(silences, total, texts) {
     if (ratio > 4 || ratio < 0.22) {
       return { error: `line ${i + 1} ("${texts[i]}") is ${spoken[i].toFixed(1)} s, which does not fit its text` };
     }
+    // When every cut slides along by one line, the pieces still look alike, so also
+    // check against a fixed pace: no approved clip of 8 letters or more is slower than
+    // about 0.3 s per letter (27 Nov: "Wala ako riyan." came out 4.3 s and held part of a chant).
+    const letters = speechLength(texts[i]);
+    if (letters >= 8 && spoken[i] / letters > 0.32) {
+      return { error: `line ${i + 1} ("${texts[i]}") is ${spoken[i].toFixed(1)} s, far too long for its text` };
+    }
   }
   return { pieces };
 }

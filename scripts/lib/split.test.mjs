@@ -49,6 +49,12 @@ describe('cutting a group recording into one clip per line', () => {
     expect(result.error).toMatch(/does not fit/);
   });
 
+  it('refuses a piece far too slow for its text, even when the other pieces look alike', () => {
+    // Like 27 November: "Wala ako riyan." (12 letters) came out 4.3 s because it held part of the next line.
+    const result = chooseCuts([s(1.6, 2.4), s(4.0, 4.8)], 9.1, ['Alin ang mabagyo?', 'Nandito ako!', 'Wala ako riyan.']);
+    expect(result.error).toMatch(/far too long/);
+  });
+
   it('one line needs no cutting', () => {
     expect(chooseCuts([], 2, ['Nanay.']).pieces).toEqual([{ from: 0, to: 2 }]);
   });
