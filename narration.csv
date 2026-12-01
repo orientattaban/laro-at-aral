@@ -12,7 +12,7 @@ fil/instr.count.ask.mp3,Filipino,Butil,Ilan lahat?,,approved
 fil/instr.puzzle.mp3,Filipino,Butil,Buuin natin ang larawan!,,approved
 fil/instr.hide.mp3,Filipino,Butil,Magtatago ako. Hanapin mo ako!,,approved
 fil/instr.sing.mp3,Filipino,Butil,Sabay tayong gumalaw! Gayahin mo ako.,,approved
-fil/instr.gawin-natin.mp3,Filipino,Butil,"Gawin natin ito nang magkasama! Tawagin si Nanay, si Tatay o ang kasama mo sa bahay.",Stress: Nanay: NA-nay; Tatay: TA-tay.,generated
+fil/instr.gawin-natin.mp3,Filipino,Butil,"Gawin natin ito nang magkasama! Tawagin si Nanay, si Tatay o ang kasama mo sa bahay.",Stress: Nanay: NA-nay; Tatay: TA-tay.,approved
 fil/item.pamilya.nanay.mp3,Filipino,Teacher Liza,Nanay,"Say the word once, clearly. Stress: Nanay: NA-nay.",approved
 fil/item.pamilya.nanay.find.mp3,Filipino,Butil,Nasaan si Nanay?,Stress: Nanay: NA-nay.,approved
 fil/item.pamilya.tatay.mp3,Filipino,Teacher Liza,Tatay,"Say the word once, clearly. Stress: Tatay: TA-tay.",approved
@@ -124,7 +124,7 @@ fil/item.mundo.maulap.find.mp3,Filipino,Butil,Alin ang maulap?,Stress: maulap: m
 fil/item.mundo.maulan.mp3,Filipino,Teacher Liza,maulan,"Say the word once, clearly. Stress: maulan: ma-U-lan.",approved
 fil/item.mundo.maulan.find.mp3,Filipino,Butil,Alin ang maulan?,Stress: maulan: ma-U-lan. say: Alin ang maúlan?,approved
 fil/item.mundo.mabagyo.mp3,Filipino,Teacher Liza,mabagyo,"Say the word once, clearly. Stress: mabagyo: ma-BAG-yo.",approved
-fil/item.mundo.mabagyo.find.mp3,Filipino,Butil,Alin ang mabagyo?,Stress: mabagyo: ma-BAG-yo.,generated
+fil/item.mundo.mabagyo.find.mp3,Filipino,Butil,Alin ang mabagyo?,Stress: mabagyo: ma-BAG-yO.,redo
 fil/sort.malaki.mp3,Filipino,Teacher Liza,malaki,"Say the word once, clearly. Stress: malaki: ma-la-KI.",approved
 fil/sort.maliit.mp3,Filipino,Teacher Liza,maliit,"Say the word once, clearly. Stress: maliit: ma-li-IT.",approved
 fil/sort.pula.mp3,Filipino,Teacher Liza,pula,"Say the word once, clearly. Stress: pula: pu-LA.",approved
@@ -145,21 +145,21 @@ fil/num.2.mp3,Filipino,Teacher Liza,dalawa,"Say the word once, clearly. Stress: 
 fil/num.3.mp3,Filipino,Teacher Liza,tatlo,"Say the word once, clearly. Stress: tatlo: tat-LO.",approved
 fil/num.4.mp3,Filipino,Teacher Liza,apat,"Say the word once, clearly. Stress: apat: A-pat.",approved
 fil/num.5.mp3,Filipino,Teacher Liza,lima,"Say the word once, clearly. Stress: lima: li-MA.",approved
-fil/hide.found.mp3,Filipino,Butil,Nandito ako!,,generated
-fil/hide.not-here.mp3,Filipino,Butil,Wala ako riyan.,,generated
+fil/hide.found.mp3,Filipino,Butil,Nandito ako!,,approved
+fil/hide.not-here.mp3,Filipino,Butil,Wala ako riyan.,,approved
 fil/chant.palakpak.mp3,Filipino,Butil,"Palakpak, palakpak, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: palakpak: pa-lak-PAK; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO.",approved
 fil/chant.padyak.mp3,Filipino,Butil,"Padyak, padyak, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: padyak: pad-YAK; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO.",approved
 fil/chant.tapik.mp3,Filipino,Butil,"Tapik, tapik sa tuhod, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: tapik: ta-PIK; tuhod: TU-hod; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO.",approved
 fil/chant.ikot.mp3,Filipino,Butil,"Ikot, ikot, umikot, isa, dalawa, tatlo!","A rhythmic chant, spoken in time to a slow beat; equal stress on each count. Stress: ikot: I-kot; isa: i-SA; dalawa: da-la-WA; tatlo: tat-LO. Group cut looked wrong on 27 Nov; made again on its own.",approved
 fil/sing.freeze.mp3,Filipino,Butil,Tigil! Huwag gagalaw!,Stress: tigil: TI-gil.,approved
 fil/sing.resume.mp3,Filipino,Butil,"Sige, galaw ulit!",Group cut looked wrong on 27 Nov; made again on its own.,approved
-fil/gn.pamilya.litrato.mp3,Filipino,Butil,"Tingnan ninyo ang isang litrato ng pamilya. Ituro at pangalanan ang bawat isa: Nanay, Tatay, Lola, Lolo, Ate, Kuya.","Spoken to the grown-up beside the child: calm, friendly, a little faster than for the child. Stress: isa: i-SA; pamilya: pa-MIL-ya; Nanay: NA-nay; Tatay: TA-tay; Lola: LO-la; Lolo: LO-lo; Ate: A-te; Kuya: KU-ya.",generated
-fil/gn.ako.damdamin.mp3,Filipino,Butil,"Gumawa ng mukhang masaya, malungkot at gulat sa harap ng salamin. Hulaan ang damdamin ng isa't isa.","Spoken to the grown-up beside the child: calm, friendly, a little faster than for the child. Stress: masaya: ma-sa-YA; malungkot: ma-lung-KOT; gulat: gu-LAT; isa: i-SA.",generated
-fil/gn.pamilya.hugas.mp3,Filipino,Butil,Sabay maghugas ng kamay gamit ang sabon bago kumain. Pangalanan ang sabon at ang tuwalya.,"Spoken to the grown-up beside the child: calm, friendly, a little faster than for the child. Stress: kamay: ka-MAY; sabon: SA-bon; tuwalya: tu-WAL-ya.",generated
-fil/gn.pamilya.hapag.mp3,Filipino,Butil,"Sa hapag-kainan, hayaang ituro ng bata ang plato, baso at kutsara. Itanong: Ano ang kinakain natin?","Spoken to the grown-up beside the child: calm, friendly, a little faster than for the child. Stress: baso: BA-so.",generated
-fil/gn.ako.tsinelas.mp3,Filipino,Butil,Ipares ang mga tsinelas ng pamilya. Alin ang malaki? Alin ang maliit?,"Spoken to the grown-up beside the child: calm, friendly, a little faster than for the child. Stress: tsinelas: tsi-NE-las; pamilya: pa-MIL-ya; malaki: ma-la-KI; maliit: ma-li-IT.",generated
-fil/gn.komunidad.hayop.mp3,Filipino,Butil,Maghanap ng isang hayop sa bakuran o sa daan. Pangalanan ito at gayahin ang tunog nito.,"Spoken to the grown-up beside the child: calm, friendly, a little faster than for the child. Stress: isa: i-SA.",generated
-fil/gn.komunidad.produkto.mp3,Filipino,Butil,"Sa palengke o sa kusina, ituro ang mais, saging at kamatis. Itanong: Saan ito galing?","Spoken to the grown-up beside the child: calm, friendly, a little faster than for the child. Stress: mais: ma-IS; saging: SA-ging; kamatis: ka-MA-tis.",generated
+fil/gn.pamilya.litrato.mp3,Filipino,Butil,"Tingnan ninyo ang isang litrato ng pamilya. Ituro at pangalanan ang bawat isa: Nanay, Tatay, Lola, Lolo, Ate, Kuya.","Spoken to the grown-up beside the child: calm, friendly, a little faster than for the child. Stress: isa: i-SA; pamilya: pa-MIL-ya; Nanay: NA-nay; Tatay: TA-tay; Lola: LO-la; Lolo: LO-lo; Ate: A-te; Kuya: KU-ya.",approved
+fil/gn.ako.damdamin.mp3,Filipino,Butil,"Gumawa ng mukhang masaya, malungkot at gulat sa harap ng salamin. Hulaan ang damdamin ng isa't isa.","Spoken to the grown-up beside the child: calm, friendly, a little faster than for the child. Stress: masaya: ma-sa-YA; malungkot: ma-lung-KOT; gulat: gu-LAT; isa: i-SA.",approved
+fil/gn.pamilya.hugas.mp3,Filipino,Butil,Sabay maghugas ng kamay gamit ang sabon bago kumain. Pangalanan ang sabon at ang tuwalya.,"Spoken to the grown-up beside the child: calm, friendly, a little faster than for the child. Stress: kamay: ka-MAY; sabon: SA-bon; tuwalya: tu-WAL-ya.",approved
+fil/gn.pamilya.hapag.mp3,Filipino,Butil,"Sa hapag-kainan, hayaang ituro ng bata ang plato, baso at kutsara. Itanong: Ano ang kinakain natin?","Spoken to the grown-up beside the child: calm, friendly, a little faster than for the child. Stress: baso: BA-so.",approved
+fil/gn.ako.tsinelas.mp3,Filipino,Butil,Ipares ang mga tsinelas ng pamilya. Alin ang malaki? Alin ang maliit?,"Spoken to the grown-up beside the child: calm, friendly, a little faster than for the child. Stress: tsinelas: tsi-NE-las; pamilya: pa-MIL-ya; malaki: ma-la-KI; maliit: ma-li-IT.",approved
+fil/gn.komunidad.hayop.mp3,Filipino,Butil,Maghanap ng isang hayop sa bakuran o sa daan. Pangalanan ito at gayahin ang tunog nito.,"Spoken to the grown-up beside the child: calm, friendly, a little faster than for the child. Stress: isa: i-SA.",approved
+fil/gn.komunidad.produkto.mp3,Filipino,Butil,"Sa palengke o sa kusina, ituro ang mais, saging at kamatis. Itanong: Saan ito galing?","Spoken to the grown-up beside the child: calm, friendly, a little faster than for the child. Stress: mais: ma-IS; saging: SA-ging; kamatis: ka-MA-tis.",approved
 fil/gn.mundo.panahon.mp3,Filipino,Butil,"Sumilip sa bintana nang sabay. Maaraw ba, maulap o maulan ngayon?","Spoken to the grown-up beside the child: calm, friendly, a little faster than for the child. Stress: maulap: ma-U-lap; maulan: ma-U-lan.",new
 fil/gn.mundo.katawan.mp3,Filipino,Butil,"Ituro ang mata, tainga, ilong at bibig habang sinasabi ang pangalan ng bawat isa.","Spoken to the grown-up beside the child: calm, friendly, a little faster than for the child. Stress: mata: ma-TA; bibig: bi-BIG; isa: i-SA.",new
 fil/gn.kasanayan.bilang.mp3,Filipino,Butil,"Bilangin nang sabay ang mga kutsara sa mesa, hanggang lima.","Spoken to the grown-up beside the child: calm, friendly, a little faster than for the child. Stress: lima: li-MA.",new
