@@ -84,5 +84,5 @@ The Gawin natin game is cited to LRP 1 p.16 (Component 7: Family-School-Communit
 ## 8. Left for later, by design
 
 - Ilokano: every string is empty until an Ilokano speaker writes it. Nothing is machine-translated.
-- Narration for the Gawin natin lines: the owner approved the wording of all 26 rows (13 Filipino, 13 English) on 29 November 2026, read by Butil. 8 Filipino clips were already made that day (status "generated": they need a listen on the review page). The other 18 (status "new") are made with `npm run narration` from 30 November, when the free daily limit resets.
+- Narration for the Gawin natin lines: the owner approved the wording of all 26 rows (13 Filipino, 13 English) on 29 November 2026, read by Butil. 8 Filipino clips were made that day and approved by the owner on the review page. The other 18 were made on 2 December 2026 (status "generated": they need a listen on the review page), together with the remake of `item.mundo.mabagyo.find`.
 - The Android app: waits until you ask.

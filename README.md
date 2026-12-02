@@ -20,7 +20,7 @@ Nothing in this folder contains the child's name, photo or birthday. Her name is
 | Narration in Filipino and English (Butil and Teacher Liza) | Done: all 306 clips approved |
 | Start screen and app icon with the real Ading and Butil | Done |
 | Filipino and Ilokano spreadsheet for the family (`npm run lang:sheet`) | Ready; waiting for the family |
-| Gawin natin as a game in each place (a card to do together, away from the screen; its time is not counted as screen time) | Done; its 26 new voice lines wait for your wording check |
+| Gawin natin as a game in each place (a card to do together, away from the screen; its time is not counted as screen time) | Done; all 26 voice clips made (2 Dec 2026), 18 still wait for your listen |
 | Parent Corner: off-screen practice with pictures, play time for the last 7 days, a Stage B hint, sources of every card, skill and word | Done |
 | Android app | Waiting until you ask (app ID and signing key still to decide) |
 
@@ -164,7 +164,7 @@ npm run narration -- --redo-speaker "Butil"
 
 If Google's free daily limit is reached, the run stops by itself, keeps what it made, and continues where it stopped the next time you run it. The free tier allows 10 requests a day, so up to 10 lines of one character go in one request and are cut apart afterwards; a recording that cannot be cut safely is not used, and those lines are tried again in smaller groups.
 
-**The daily run.** While clips were still missing, a hidden Windows scheduled task ("Laro at Aral narration") ran `npm run narration` each day at 12:30 pm and logged to `narration-log.txt`. It deleted itself once every clip was made (last on 29 November 2026). For later changes, run `npm run narration` yourself; if the free limit stops it, run it again the next day.
+**The daily run.** While clips were still missing, a hidden Windows scheduled task ("Laro at Aral narration") ran `npm run narration` each day at 12:30 pm and logged to `narration-log.txt`. It deleted itself once every clip was made (last on 2 December 2026). It is set to run on battery too, and starts `scripts\narration-daily.cmd` by a short path, because a quoted path with spaces stopped it from running. For later changes, run `npm run narration` yourself; if the free limit stops it, run it again the next day.
 
 Ilokano has no voices until an Ilokano speaker has written the words. To see every clip the game is still missing:
 
