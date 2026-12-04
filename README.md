@@ -20,7 +20,7 @@ Nothing in this folder contains the child's name, photo or birthday. Her name is
 | Narration in Filipino and English (Butil and Teacher Liza) | Done: all 306 clips approved |
 | Start screen and app icon with the real Ading and Butil | Done |
 | Filipino and Ilokano spreadsheet for the family (`npm run lang:sheet`) | Ready; waiting for the family |
-| Gawin natin as a game in each place (a card to do together, away from the screen; its time is not counted as screen time) | Done; all 26 voice clips made (2 Dec 2026), 18 still wait for your listen |
+| Gawin natin as a game in each place (a card to do together, away from the screen; its time is not counted as screen time) | Done; all 26 voice clips approved |
 | Parent Corner: off-screen practice with pictures, play time for the last 7 days, a Stage B hint, sources of every card, skill and word | Done |
 | Android app | Waiting until you ask (app ID and signing key still to decide) |
 
